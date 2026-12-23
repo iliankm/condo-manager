@@ -154,7 +154,7 @@ class CondominiumControllerTest : BaseControllerTest() {
                 .with(jwt())
                 .content(condominiumDTO.toJsonString())
                 .contentType(MediaType.APPLICATION_JSON)
-                .header(HttpHeaders.IF_MATCH, id.version)
+                .header(HttpHeaders.IF_MATCH, id.version.toString())
         )
         // then
         with(result) {
@@ -178,7 +178,7 @@ class CondominiumControllerTest : BaseControllerTest() {
         val result = mvc.perform(
             delete("/api/v1/condominiums/{id}", id.id)
                 .with(jwt())
-                .header(HttpHeaders.IF_MATCH, id.version)
+                .header(HttpHeaders.IF_MATCH, id.version.toString())
         )
         // then
         result.andExpect(status().isOk)

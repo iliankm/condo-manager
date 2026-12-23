@@ -1,9 +1,9 @@
 package com.ikm.condomanager.adapter.persistence.repository
 
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase
 import org.springframework.test.context.ActiveProfiles
-import org.testcontainers.containers.PostgreSQLContainer
+import org.testcontainers.postgresql.PostgreSQLContainer
 
 /**
  * Base class for spring data JPA tests.
@@ -19,7 +19,7 @@ sealed class BaseDataJPATest {
         private const val POSTGRE_SQL_PASSWORD = "postgres"
 
         @JvmStatic
-        val postgreSQLContainer: PostgreSQLContainer<*> = PostgreSQLContainer(POSTGRE_SQL_IMAGE)
+        val postgreSQLContainer: PostgreSQLContainer = PostgreSQLContainer(POSTGRE_SQL_IMAGE)
             .withDatabaseName(POSTGRE_SQL_DB_NAME)
             .withUsername(POSTGRE_SQL_USERNAME)
             .withPassword(POSTGRE_SQL_PASSWORD)

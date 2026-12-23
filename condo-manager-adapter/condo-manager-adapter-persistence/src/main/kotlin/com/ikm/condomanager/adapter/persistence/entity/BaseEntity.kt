@@ -39,7 +39,7 @@ sealed class BaseEntity {
 
     @Column(name = "created_by", updatable = false)
     var createdBy: String? = null
-        private set
+        protected set
 
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
@@ -47,15 +47,15 @@ sealed class BaseEntity {
 
     @Column(name = "updated_by")
     var updatedBy: String? = null
-        private set
+        protected set
 
     @PrePersist
     internal fun onPrePersist() {
-        createdBy = SecurityContextHolder.getContext()?.authentication?.username
+        createdBy = SecurityContextHolder.getContext().authentication?.username
     }
 
     @PreUpdate
     internal fun onPreUpdate() {
-        updatedBy = SecurityContextHolder.getContext()?.authentication?.username
+        updatedBy = SecurityContextHolder.getContext().authentication?.username
     }
 }

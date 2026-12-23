@@ -4,7 +4,7 @@ Experimental project aiming to shape and automate the management of condominium 
 # Domain model
 https://drive.google.com/file/d/1mMVuYvXhrQM7_x-BCF56c7djFKVmBqT2/view?usp=sharing
 # Tech. stack
-kotlin, Spring / Spring Boot, maven, PostgreSQL, Keycloak, docker, kubernetes
+Java 25 LTS, Kotlin, Spring / Spring Boot, Maven, PostgreSQL, Keycloak, Docker, Kubernetes
 # Architecture
 Hexagonal architecture with kotlin and Spring.
 https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)

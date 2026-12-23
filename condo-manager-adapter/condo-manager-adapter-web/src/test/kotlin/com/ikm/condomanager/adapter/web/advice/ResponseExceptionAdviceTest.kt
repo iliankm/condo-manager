@@ -3,9 +3,11 @@ package com.ikm.condomanager.adapter.web.advice
 import com.ikm.condomanager.adapter.web.controller.BaseControllerTest
 import com.ikm.condomanager.exception.NotFoundException
 import com.ikm.condomanager.exception.VersionNotMatchedException
+import io.mockk.every
+import io.mockk.mockk
+import jakarta.validation.ConstraintViolation
 import jakarta.validation.ConstraintViolationException
-import org.hibernate.validator.internal.engine.ConstraintViolationImpl
-import org.hibernate.validator.internal.engine.path.PathImpl
+import jakarta.validation.Path
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.springframework.http.HttpStatus.BAD_REQUEST
@@ -72,22 +74,14 @@ class ResponseExceptionAdviceTest : BaseControllerTest() {
     @Test
     fun `given ConstraintViolationException should return ResponseEntity for 400 HTTP code`() {
         // given
+        val path = mockk<Path>()
+        every { path.toString() } returns "prop"
+        val violation = mockk<ConstraintViolation<*>>()
+        every { violation.rootBeanClass } returns ResponseExceptionAdviceTest::class.java
+        every { violation.propertyPath } returns path
+        every { violation.message } returns "message"
         val ex = ConstraintViolationException(
-            setOf(
-                ConstraintViolationImpl.forBeanValidation(
-                    null,
-                    null,
-                    null,
-                    "message",
-                    ResponseExceptionAdviceTest::class.java,
-                    null,
-                    null,
-                    null,
-                    PathImpl.createPathFromString("prop"),
-                    null,
-                    null
-                )
-            )
+            setOf(violation)
         )
         // when
         val result = responseExceptionAdvice.handleValidationException(ex)

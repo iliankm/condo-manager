@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.5</version>
+        <version>4.2.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -32,17 +32,17 @@
 
         <!-- Versions -->
         <revision>0.7</revision>
-        <java.version>17</java.version>
-        <kotlin.version>2.1.0</kotlin.version>
-        <kotlin.compiler.jvmTarget>17</kotlin.compiler.jvmTarget>
+        <java.version>25</java.version>
+        <kotlin.compiler.jvmTarget>25</kotlin.compiler.jvmTarget>
         <detekt-maven-plugin.version>1.23.4</detekt-maven-plugin.version>
         <detekt-formatting-version>1.23.0</detekt-formatting-version>
-        <jacoco-maven-plugin.version>0.8.11</jacoco-maven-plugin.version>
-        <mockk.version>1.13.8</mockk.version>
-        <springmockk.version>4.0.2</springmockk.version>
-        <archunit.version>1.2.1</archunit.version>
-        <springdoc.openapi.starter.version>2.3.0</springdoc.openapi.starter.version>
+        <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
+        <mockk.version>1.14.6</mockk.version>
+        <springmockk.version>5.0.1</springmockk.version>
+        <archunit.version>1.4.1</archunit.version>
+        <springdoc.openapi.starter.version>3.3.1</springdoc.openapi.starter.version>
         <java.jwt.version>4.4.0</java.jwt.version>
+        <rest-assured.version>6.0.0</rest-assured.version>
 
         <!--Skip all tests-->
         <skipTests>false</skipTests>
@@ -149,6 +149,12 @@
                 <groupId>com.tngtech.archunit</groupId>
                 <artifactId>archunit-junit5</artifactId>
                 <version>${archunit.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.rest-assured</groupId>
+                <artifactId>kotlin-extensions</artifactId>
+                <version>${rest-assured.version}</version>
                 <scope>test</scope>
             </dependency>
         </dependencies>
