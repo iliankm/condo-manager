@@ -17,6 +17,13 @@ import java.math.BigDecimal
 class CondominiumAddressConverterTest {
 
     @Test
+    fun `should provide a no-argument constructor for JPA`() {
+        val entity = CondominiumAddressEntity::class.java.getDeclaredConstructor().newInstance()
+
+        assertNotNull(entity)
+    }
+
+    @Test
     fun `should convert CondominiumAddress to CondominiumAddressEntity`() {
         // given
         val condominiumAddress = CondominiumAddress(

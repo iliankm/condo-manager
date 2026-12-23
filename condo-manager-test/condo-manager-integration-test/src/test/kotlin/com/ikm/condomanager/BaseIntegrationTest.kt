@@ -1,11 +1,14 @@
 package com.ikm.condomanager
 
 import io.restassured.RestAssured
+import io.restassured.config.ObjectMapperConfig
+import io.restassured.mapper.ObjectMapperType
 import io.restassured.specification.RequestSpecification
 import org.apache.http.HttpHeaders.AUTHORIZATION
 import org.junit.jupiter.api.BeforeEach
-import org.testcontainers.containers.DockerComposeContainer
+import org.testcontainers.containers.ComposeContainer
 import org.testcontainers.containers.wait.strategy.Wait
+import org.testcontainers.utility.DockerImageName
 import java.io.File
 import java.time.Duration.ofSeconds
 import java.util.Base64
@@ -18,12 +21,13 @@ sealed class BaseIntegrationTest {
         private const val CONDO_MANAGER_APP_PORT = 8080
         private const val ENV_IMAGE_TAG = "IMAGE_TAG"
         private const val KEYCLOAK_PORT = 8081
-        private const val KEYCLOAK_SERVICE_NAME = "keycloak-it_1"
-        private const val CONDO_MANAGER_APP_SERVICE_NAME = "condo-manager-it_1"
+        private const val KEYCLOAK_SERVICE_NAME = "keycloak-it-1"
+        private const val CONDO_MANAGER_APP_SERVICE_NAME = "condo-manager-it-1"
 
         @JvmStatic
-        protected val environment: DockerComposeContainer<*> =
-            DockerComposeContainer(
+        protected val environment: ComposeContainer =
+            ComposeContainer(
+                DockerImageName.parse("docker:25.0.5"),
                 File(".")
                     .resolve("..")
                     .resolve("..")
@@ -41,7 +45,6 @@ sealed class BaseIntegrationTest {
                     Wait.forListeningPort().withStartupTimeout(ofSeconds(60))
                 )
                 .withEnv(ENV_IMAGE_TAG, System.getProperty(ENV_IMAGE_TAG))
-                .withLocalCompose(false)
 
         @JvmStatic
         protected val applicationHost: String
@@ -59,6 +62,10 @@ sealed class BaseIntegrationTest {
         protected val keycloak: Keycloak
 
         init {
+            RestAssured.config =
+                RestAssured.config().objectMapperConfig(
+                    ObjectMapperConfig.objectMapperConfig().defaultObjectMapperType(ObjectMapperType.JACKSON_3)
+                )
             environment.start()
 
             applicationHost = environment.getServiceHost(CONDO_MANAGER_APP_SERVICE_NAME, CONDO_MANAGER_APP_PORT)

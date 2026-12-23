@@ -1,12 +1,12 @@
 package com.ikm.condomanager.infra.configuration
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.context.annotation.Import
 import org.springframework.test.context.junit.jupiter.SpringExtension
+import tools.jackson.databind.json.JsonMapper
 import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlin.test.assertNull
@@ -18,7 +18,7 @@ import kotlin.test.assertNull
 @Import(ObjectMapperConfiguration::class)
 class ObjectMapperConfigurationTest {
     @Autowired
-    lateinit var objectMapper: ObjectMapper
+    lateinit var objectMapper: JsonMapper
 
     @Test
     fun `should not serialize nulls`() {

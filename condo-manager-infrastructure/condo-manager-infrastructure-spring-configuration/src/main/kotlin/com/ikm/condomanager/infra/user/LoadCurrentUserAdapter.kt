@@ -16,12 +16,12 @@ class LoadCurrentUserAdapter : LoadCurrentUserPort {
         SecurityContextHolder.getContext().authentication.let { auth ->
             when (auth) {
                 is JwtAuthenticationToken -> AuthenticatedUser(
-                    username = auth.name!!,
+                    username = auth.name,
                     email = auth.token.getClaimAsString("email"),
                     firstName = auth.token.getClaimAsString("given_name"),
                     lastName = auth.token.getClaimAsString("family_name"),
                     roles = auth.authorities
-                        .map { it.authority.removePrefix("ROLE_") }
+                        .mapNotNull { it.authority?.removePrefix("ROLE_") }
                         .filter { Role.hasValue(it) }
                         .map { Role.fromValue(it) }
                         .toSet()

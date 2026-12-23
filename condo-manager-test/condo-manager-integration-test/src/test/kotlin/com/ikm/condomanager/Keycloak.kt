@@ -129,7 +129,7 @@ class Keycloak(
     private fun loadRealmRoles(): Map<String, String> =
         (
             Given {
-                contentType(ContentType.JSON)
+                accept(ContentType.JSON)
                 oauth2(adminAccessToken)
             } When {
                 get("$host/admin/realms/$KEYCLOAK_REALM/roles")

@@ -14,7 +14,7 @@ import java.util.Optional
  * [findByDomainId], [deleteByDomainId] etc. in all repositories.
  */
 @NoRepositoryBean
-interface BaseRepository<T : BaseEntity, ID> : JpaRepository<T, ID> {
+interface BaseRepository<T : BaseEntity, ID : Any> : JpaRepository<T, ID> {
     /**
      * Retrieves an entity by its [domainId].
      *
